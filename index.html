@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yashil Hovli — turar-joy majmuasi</title>
+<meta name="claude:search" content="A minimal luxury website for a residential developer in Osh: a photoreal scroll animation where three towers rise floor by floor inside a drone photo, then quiet sections on the courtyard, stone facade, entrances, a floor picker on a massing model, a residences list with 3D floor plans, amenities, a master plan, an installment calculator and an enquiry form. Warm white and graphite with a high-contrast Bodoni serif, switchable between Uzbek and Russian. Similar to a premium real-estate developer landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ivory:#f6f5f1;--stone:#ebe8e1;--ink:#151515;--g:#1a1b1c;--g2:#232526;--mute:#7d7a74;--line:#d9d5cc;--lined:#ffffff1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ivory);color:var(--ink);font:300 16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.04;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(38px,5vw,68px)}
+em{font-style:italic}
+img{display:block;max-width:100%}
+.w{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.n{font-size:13px;color:var(--mute);display:block;margin-bottom:28px}
+.lnk{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;font-size:15px;font-weight:400;border:0;background:none;padding:0;cursor:pointer;font-family:inherit}
+.lnk span{border-bottom:1px solid currentColor;padding-bottom:2px}
+.lnk i{font-style:normal;transition:transform .3s}
+.lnk:hover i{transform:translateX(5px)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+section{padding:clamp(90px,12vw,170px) 0}
+html{scroll-behavior:smooth}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,56px);color:#fff;mix-blend-mode:difference;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{font:400 24px "Bodoni Moda",serif;color:inherit;text-decoration:none;letter-spacing:-.01em}
+.tr{display:flex;align-items:center;gap:26px;font-size:14px}
+.tr button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:44px;padding:0;opacity:.55}
+.tr button.on{opacity:1}
+.tr .sl{opacity:.4}
+.menu{position:fixed;inset:0;z-index:70;background:var(--g);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.menu.open{opacity:1;visibility:visible}
+.menu nav{padding:clamp(100px,14vh,160px) clamp(24px,6vw,90px) 40px;display:flex;flex-direction:column;gap:4px}
+.menu nav a{font:400 clamp(32px,4vw,54px)/1.2 "Bodoni Moda",serif;color:#fff;text-decoration:none;opacity:.8;transition:opacity .3s}
+.menu nav a:hover{opacity:1}
+.menu .mi{background:url(img/facade.jpg) center/cover}
+.menu .mc{position:absolute;top:22px;right:clamp(20px,4vw,56px);color:#fff;font-size:14px}
+.menu .ci{margin-top:auto;color:#8f8c86;font-size:14px}
+@media(max-width:820px){.menu{grid-template-columns:1fr}.menu .mi{display:none}}
+</style>
+<div class="top">
+  <a class="brand" href="#top">Aylana</a>
+  <div class="tr">
+    <span><button id="l-uz" class="on">UZ</button> <span class="sl">/</span> <button id="l-ru">RU</button></span>
+    <button id="mopen" data-t="menu">Menyu</button>
+  </div>
+</div>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav>
+    <a href="#top" data-t="m1">Bosh sahifa</a>
+    <a href="#about" data-t="m2">Majmua</a>
+    <a href="#floor" data-t="m4">Qavat tanlash</a>
+    <a href="#res" data-t="m6">Kvartiralar</a>
+    <a href="#plan" data-t="m5">Bosh reja</a>
+    <a href="#calc" data-t="m3">Muddatli to'lov</a>
+    <a href="#contact" data-t="m7">Aloqa</a>
+    <div class="ci">Osh, Navoiy ko'chasi, 48 · +996 555 00 00 00</div>
+  </nav>
+  <div class="mi"></div>
+  <button class="lnk mc" id="mclose"><span data-t="close">Yopish</span></button>
+</div>
+
+<style>
+.hero{position:relative;height:720vh;background:var(--g)}
+.hs{position:sticky;top:0;height:100svh;overflow:hidden;background:#b9b3a7}
+#cam,#g3,#yph{position:absolute;inset:0;width:100%;height:100%}
+#cam{transform-origin:55% 55%;will-change:transform}
+#yph{object-fit:cover;opacity:0}
+.hsh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0f0f0fa0,#0f0f0f1a 48%,transparent 70%),linear-gradient(0deg,#0f0f0f90,transparent 40%)}
+.hc{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:clamp(30px,5vh,56px);color:#fff}
+.hc .n{color:#ffffffb0;margin-bottom:20px}
+.hc h1{font-size:clamp(44px,6.6vw,100px);max-width:11ch}
+.hc p{max-width:40ch;color:#ffffffcc;margin:22px 0 0;font-size:15px}
+.hc .row{display:flex;gap:34px;flex-wrap:wrap;margin-top:22px;transition:opacity .5s}
+.dots{display:flex;gap:8px;margin-top:40px}
+.dots span{width:56px;height:1px;background:#ffffff40;position:relative}
+.dots span i{position:absolute;inset:0 auto 0 0;background:#fff;width:0}
+.htxt{transition:opacity .5s,transform .5s}
+.htxt.out{opacity:0;transform:translateY(12px)}
+.hst{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(30px,5vh,56px);z-index:2;color:#fff;text-align:right;font-size:13px;transition:opacity .5s}
+.hst span{color:#ffffffa0}
+.hst b{display:block;font:400 44px/1.1 "Bodoni Moda",serif;margin:4px 0}
+.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;color:#ffffffb0;font-size:12px;transition:opacity .4s}
+@media(max-width:700px){.hst{bottom:auto;top:84px}.hst b{font-size:32px}.hint{display:none}}
+</style>
+<header class="hero" id="top">
+  <div class="hs">
+    <div id="cam"><canvas id="g3" aria-label="Qurilish animatsiyasi"></canvas></div>
+    <img id="yph" src="img/yard2.jpg" alt="Hovli">
+    <div class="hsh"></div>
+    <div class="hst" id="hst"><span data-t="w2">Holat</span><b id="hq">2025 IV</b><span id="hfl"></span></div>
+    <div class="hc"><div class="w">
+      <div class="htxt" id="htxt"><span class="n" id="hk">01 / 04</span><h1 id="hh"></h1><p id="hp"></p></div>
+      <div class="row" id="hrow"><a class="lnk" href="#res"><span data-t="b1">Kvartira tanlash</span><i>→</i></a><a class="lnk" href="#floor"><span data-t="b2">Modelda qavat tanlash</span><i>→</i></a></div>
+      <div class="dots" id="dots"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+    </div></div>
+    <div class="hint" id="hint" data-t="w3">Pastga aylantiring</div>
+  </div>
+</header>
+
+<style>
+.about .st{font:400 clamp(30px,3.6vw,52px)/1.2 "Bodoni Moda",serif;max-width:20ch;margin:0}
+.about .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:6vw}
+.about p.l{color:var(--mute);max-width:44ch;margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(70px,9vw,120px);border-top:1px solid var(--line)}
+.facts div{padding:28px 20px 0 0}
+.facts b{display:block;font:400 clamp(34px,3.6vw,52px)/1 "Bodoni Moda",serif}
+.facts span{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+@media(max-width:820px){.about .g{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}}
+</style>
+<section class="about" id="about"><div class="w">
+  <div class="g">
+    <span class="n" data-t="a0">Majmua haqida</span>
+    <div><p class="st" data-t="a1">Uch minora va bitta bog'. Shahar markazida — lekin uning shovqinidan uzoqda.</p><p class="l" style="margin-top:34px" data-t="a2">Monolit karkas, tabiiy tosh fasad va mashinasiz hovli. Har bir minorada ikkitadan tezyurar lift, ikki qavatli yer osti parkingi.</p></div>
+  </div>
+  <div class="facts">
+    <div><b>16</b><span data-t="f1">qavat</span></div>
+    <div><b>3,1 m</b><span data-t="f2">shift balandligi</span></div>
+    <div><b>420</b><span data-t="f3">kvartira</span></div>
+    <div><b>2027</b><span data-t="f4">topshirish, IV chorak</span></div>
+  </div>
+</div></section>
+
+<style>
+.full{position:relative;height:96svh;min-height:520px;overflow:hidden}
+.full img{width:100%;height:112%;object-fit:cover;will-change:transform}
+.cap{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(24px,4vw,48px);color:#fff;font-size:14px;z-index:2;text-shadow:0 1px 20px #0006}
+.cap b{display:block;font:400 clamp(28px,3vw,42px)/1.1 "Bodoni Moda",serif;margin-bottom:6px}
+</style>
+<div class="full" id="yard"><img class="px" src="img/yard.jpg" alt="Mashinasiz hovli" loading="lazy"><div class="cap"><b>1,2 ga</b><span data-t="y1">mashinasiz hovli va bog'</span></div></div>
+
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:end}
+.duo .im{overflow:hidden;aspect-ratio:4/5}
+.duo .im img{width:100%;height:100%;object-fit:cover}
+.duo p{color:var(--mute);max-width:40ch;margin:28px 0 0}
+.duo dl{display:grid;grid-template-columns:1fr auto;margin:44px 0 0;border-top:1px solid var(--line)}
+.duo dt,.duo dd{margin:0;padding:15px 0;border-bottom:1px solid var(--line);font-size:14px}
+.duo dt{color:var(--mute)}.duo dd{text-align:right}
+.dark{background:var(--g);color:#fff}
+.dark p,.dark .n{color:#9a9790}
+.dark dl,.dark dt,.dark dd{border-color:var(--lined)}
+.dark dt{color:#9a9790}
+@media(max-width:820px){.duo{grid-template-columns:1fr}}
+</style>
+<section><div class="w duo">
+  <div class="im"><img class="rv" src="img/facade.jpg" alt="Tosh fasad" loading="lazy"></div>
+  <div><span class="n" data-t="c0">Fasad</span><h2 data-t="c1">Osmonni ushlab turgan tosh</h2><p data-t="c2">Tabiiy ohaktosh va alyuminiy profillar. Bo'yoq emas — ellik yil rangini yo'qotmaydigan material.</p></div>
+</div></section>
+
+<section class="dark"><div class="w duo">
+  <div><span class="n" data-t="e0">Kirish guruhlari</span><h2 data-t="e1">Yorug'lik va rang</h2><p data-t="e2">Qora marmar, oq tosh va issiq yorug'lik. Har bir kirish — alohida me'moriy obyekt.</p>
+    <dl><dt data-t="e3">Kirish zali balandligi</dt><dd>5,2 m</dd><dt data-t="e4">Konsyerj</dt><dd>24/7</dd><dt data-t="e5">Tijorat maydonlari</dt><dd>1 850 m²</dd></dl></div>
+  <div class="im"><img class="rv" src="img/entrance.jpg" alt="Kirish" loading="lazy"></div>
+</div></section>
+
+<style>
+.fg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:2px;margin-top:60px;background:var(--line)}
+.mdl{position:relative;background:#fff}
+.mdl img{width:100%}
+#band{position:absolute;left:21.5%;width:27.5%;height:3.6%;background:#ffffffa6;box-shadow:0 0 0 1px #fff,0 0 30px #fff8;transition:top .5s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.mdl small{position:absolute;left:24px;bottom:20px;font-size:13px;color:var(--mute)}
+.fp{background:var(--ivory);padding:30px 28px;display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:20px}
+.fp .num{font:400 96px/.9 "Bodoni Moda",serif}
+.fp .lb{color:var(--mute);font-size:13px;margin:10px 0 24px}
+.fl button{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:14px 0;font:300 15px Inter;cursor:pointer;color:var(--ink)}
+.fl button:last-child{border-bottom:1px solid var(--line)}
+.fl small{color:var(--mute);font-size:13px}
+.fl em{font-style:normal;font-size:13px;color:var(--mute);text-align:right}
+.fs{display:flex;flex-direction:column;max-height:560px;overflow:auto}
+.fs button{border:0;background:none;color:#aaa69e;font:400 13px Inter;min-height:32px;cursor:pointer}
+.fs button.on{color:var(--ink);font-weight:500}
+@media(max-width:960px){.fg{grid-template-columns:1fr}}
+</style>
+<section class="flr" id="floor" style="background:var(--stone)"><div class="w">
+  <span class="n" data-t="q0">Qavat tanlash</span><h2 data-t="q1">Modelda qavatni tanlang</h2>
+  <div class="fg">
+    <div class="mdl"><img src="img/model.jpg" alt="Majmua modeli" loading="lazy"><div id="band"></div><small data-t="q2">A minora</small></div>
+    <div class="fp">
+      <div><div class="num" id="fnum">10</div><div class="lb" data-t="q3">qavat · kvartiralar</div><div class="fl" id="flist"></div></div>
+      <div class="fs" id="fsel"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:60px}
+.tabs button{border:0;background:none;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit;opacity:.45;transition:opacity .4s}
+.tabs button.on,.tabs button:hover{opacity:1}
+.tabs img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;mix-blend-mode:multiply}
+.tabs .t{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding-top:14px;margin-top:16px}
+.tabs b{font:400 28px "Bodoni Moda",serif}
+.tabs span{font-size:13px;color:var(--mute)}
+@media(max-width:700px){.tabs{gap:12px}.tabs .t{flex-direction:column;gap:2px}.tabs b{font-size:17px}.tabs span{font-size:12px}}
+.list{margin-top:70px;border-top:1px solid var(--ink)}
+.list .hd,.list button{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1.2fr 24px;gap:16px;align-items:center;padding:20px 0;border:0;border-bottom:1px solid var(--line);width:100%;background:none;text-align:left;font:300 15px Inter;color:var(--ink)}
+.list .hd{font-size:13px;color:var(--mute);padding:14px 0}
+.list button{cursor:pointer;transition:padding .3s}
+.list button:hover{padding-left:12px}
+.list button b{font:400 22px "Bodoni Moda",serif}
+.list i{font-style:normal;text-align:right}
+.list .r{color:var(--mute)}
+@media(max-width:700px){.list .hd{display:none}.list button{grid-template-columns:1fr auto;row-gap:2px}.list button>:nth-child(2),.list button>:nth-child(3){color:var(--mute);font-size:13px}.list button>:nth-child(6){display:none}}
+</style>
+<section id="res" style="background:#fff"><div class="w">
+  <span class="n" data-t="r0">Kvartiralar</span><h2 data-t="r1">Har bir metr o'ylangan</h2>
+  <div class="tabs" id="tabs">
+    <button data-r="1" class="on"><img src="img/ap1.jpg" alt="1 xonali" loading="lazy"><div class="t"><b data-t="t1">Bir xonali</b><span>38–43 m²</span></div></button>
+    <button data-r="2"><img src="img/ap2.jpg" alt="2 xonali" loading="lazy"><div class="t"><b data-t="t2">Ikki xonali</b><span>60–71 m²</span></div></button>
+    <button data-r="3"><img src="img/ap3.jpg" alt="3 xonali" loading="lazy"><div class="t"><b data-t="t3">Uch xonali</b><span>82–89 m²</span></div></button>
+  </div>
+  <div class="list" id="list"></div>
+  <p class="n" style="margin:26px 0 0" data-t="demo">Demo sayt · kompaniya, narxlar va kvartiralar namunaviy</p>
+</div></section>
+
+<style>
+.amg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:70px}
+.amg .im{overflow:hidden;aspect-ratio:3/4}
+.amg img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.amg article:hover img{transform:scale(1.04)}
+.amg h3{font-size:26px;margin-top:22px}
+.amg p{color:#9a9790;margin:8px 0 0;font-size:15px;max-width:34ch}
+@media(max-width:820px){.amg{grid-template-columns:1fr}}
+</style>
+<section class="dark"><div class="w">
+  <span class="n" data-t="am0">Infratuzilma</span><h2 style="max-width:16ch" data-t="am1">Har kuni kerak narsa — uyning o'zida</h2>
+  <div class="amg">
+    <article class="rv"><div class="im"><img src="img/lobby.jpg" alt="Lobbi" loading="lazy"></div><h3 data-t="am2">Lobbi</h3><p data-t="am3">Ikki qavat balandlikdagi kirish zali va konsyerj.</p></article>
+    <article class="rv"><div class="im"><img src="img/yard2.jpg" alt="Hovli" loading="lazy"></div><h3 data-t="am4">Hovli</h3><p data-t="am5">Mashinasiz bog', bolalar va kattalar uchun alohida zonalar.</p></article>
+    <article class="rv"><div class="im"><img src="img/night.jpg" alt="Birinchi qavat" loading="lazy"></div><h3 data-t="am6">Birinchi qavat</h3><p data-t="am7">Kafe, dorixona va do'konlar. Parkingga — lift bilan.</p></article>
+  </div>
+</div></section>
+
+<style>
+.gg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);margin-top:60px;align-items:start}
+.map{position:relative}
+.map img{width:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:1px solid #fff;background:#15151566;backdrop-filter:blur(6px);color:#fff;font:400 18px "Bodoni Moda",serif;cursor:pointer;transition:.3s}
+.pin.on{background:#fff;color:var(--ink)}
+.bl button{width:100%;display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;gap:10px;padding:20px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--mute);font:300 14px Inter}
+.bl{border-top:1px solid var(--ink)}
+.bl button b{font:400 34px/1 "Bodoni Moda",serif;color:#c3bfb6;transition:color .3s}
+.bl button.on b,.bl button:hover b{color:var(--ink)}
+.bl button.on{color:var(--ink)}
+@media(max-width:960px){.gg{grid-template-columns:1fr}}
+</style>
+<section id="plan"><div class="w">
+  <span class="n" data-t="g0">Bosh reja</span><h2 data-t="g1">Hammasi bir hovli atrofida</h2>
+  <div class="gg">
+    <div class="map"><img src="img/plan.jpg" alt="Bosh reja" loading="lazy"><div id="pins"></div></div>
+    <div class="bl" id="blist"></div>
+  </div>
+</div></section>
+
+<style>
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);margin-top:60px}
+.fld{margin-bottom:38px}
+.fld label{display:flex;justify-content:space-between;font-size:14px;color:#9a9790;margin-bottom:16px}
+.fld output{color:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:#ffffff40}
+input[type=range]::-moz-range-track{height:1px;background:#ffffff40}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;margin-top:-7px}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:#fff}
+.res .lb{color:#9a9790;font-size:14px}
+.res .big{font:400 clamp(60px,8vw,112px)/1 "Bodoni Moda",serif;margin:10px 0 0}
+.res dl{display:grid;grid-template-columns:1fr auto;margin:40px 0 30px;border-top:1px solid var(--lined)}
+.res dt,.res dd{margin:0;padding:15px 0;border-bottom:1px solid var(--lined);font-size:14px}
+.res dt{color:#9a9790}.res dd{text-align:right}
+@media(max-width:820px){.cg{grid-template-columns:1fr}}
+</style>
+<section class="dark" id="calc"><div class="w">
+  <span class="n" data-t="k0">Muddatli to'lov</span><h2 data-t="k1">Ustamasiz, 48 oygacha</h2>
+  <div class="cg">
+    <div>
+      <div class="fld"><label for="cp"><span data-t="k2">Kvartira narxi</span><output id="op"></output></label><input type="range" id="cp" min="25000" max="90000" step="500" value="48000"></div>
+      <div class="fld"><label for="cd"><span data-t="k3">Boshlang'ich to'lov</span><output id="od"></output></label><input type="range" id="cd" min="20" max="70" step="5" value="30"></div>
+      <div class="fld"><label for="cm"><span data-t="k4">Muddat</span><output id="om"></output></label><input type="range" id="cm" min="6" max="48" step="6" value="24"></div>
+    </div>
+    <div class="res"><div class="lb" data-t="k5">Oylik to'lov</div><div class="big" id="oy">—</div>
+      <dl><dt data-t="k6">Boshlang'ich to'lov</dt><dd id="rd"></dd><dt data-t="k7">Qolgan summa</dt><dd id="rr"></dd><dt data-t="k8">Ustama</dt><dd>0%</dd></dl>
+      <a class="lnk" href="#contact"><span data-t="k9">Shu shartlarda ariza qoldirish</span><i>→</i></a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.fin{position:relative;height:100svh;min-height:520px;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center}
+.fin img{position:absolute;inset:0;width:100%;height:115%;object-fit:cover;will-change:transform}
+.fin::after{content:"";position:absolute;inset:0;background:#0f0f0f59}
+.fin h2{position:relative;z-index:2;font-size:clamp(40px,6.4vw,96px);max-width:13ch;padding:0 20px}
+</style>
+<div class="fin"><img class="px" src="img/yard2.jpg" alt="" loading="lazy"><h2 data-t="fin">Yashil hudud — bu yerda <em>yashab qolishadi</em></h2></div>
+
+<style>
+.cc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px)}
+.cc p{color:var(--mute);max-width:38ch;margin:26px 0 0}
+.info{margin-top:56px;border-top:1px solid var(--line)}
+.info div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:14px}
+.info span{color:var(--mute)}
+form{display:grid;gap:26px;align-content:start}
+form label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+form input,form select{min-height:52px;border:0;border-bottom:1px solid #bdb8ae;background:none;font:300 18px Inter;color:var(--ink);padding:0;border-radius:0;-webkit-appearance:none;appearance:none}
+form input:focus,form select:focus{outline:0;border-color:var(--ink)}
+.send{justify-self:start;min-height:52px;padding:0 34px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:400 15px Inter;cursor:pointer;transition:.3s}
+.send:hover{background:transparent;color:var(--ink)}
+.ok{display:none;font-size:15px;border-top:1px solid var(--line);padding-top:18px}
+footer{background:var(--g);color:#8f8c86;font-size:13px;padding:40px 0}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+footer b{font:400 22px "Bodoni Moda",serif;color:#fff}
+@media(max-width:820px){.cc{grid-template-columns:1fr}}
+</style>
+<section id="contact"><div class="w cc">
+  <div><span class="n" data-t="c9">Aloqa</span><h2 data-t="ct1">Ko'rishga keling</h2><p data-t="ct2">Raqamingizni qoldiring — menejer qo'ng'iroq qilib, sotuv ofisi va qurilish maydoniga tashrif vaqtini kelishadi.</p>
+    <div class="info"><div><span data-t="ct3">Sotuv ofisi</span><span style="color:var(--ink)">Osh, Navoiy ko'chasi, 48</span></div><div><span data-t="ct4">Telefon</span><span style="color:var(--ink)">+996 555 00 00 00</span></div><div><span data-t="ct5">Ish vaqti</span><span style="color:var(--ink)">9:00 – 19:00</span></div></div>
+  </div>
+  <form id="lf" novalidate>
+    <label><span data-t="ct6">Ismingiz</span><input id="fn" autocomplete="name"></label>
+    <label><span data-t="ct7">Telefon</span><input id="fph" type="tel" placeholder="+996" autocomplete="tel"></label>
+    <label><span data-t="ct8">Kvartira</span><select id="fr"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+    <button class="send" type="submit" data-t="ct9">Ariza yuborish</button>
+    <div class="ok" id="ok" data-t="ct10">Rahmat. Bu demo forma — haqiqiy saytda ariza Telegram'ga va admin panelga tushadi.</div>
+  </form>
+</div></section>
+<footer><div class="w"><b>Aylana</b><span>© 2026 · Yashil Hovli</span><span data-t="demo">Demo sayt · kompaniya, narxlar va kvartiralar namunaviy</span></div></footer>
+
+<style>
+dialog{border:0;padding:0;max-width:980px;width:calc(100% - 28px);background:#fff;color:var(--ink)}
+dialog::backdrop{background:#0f0f0fd0}
+.dg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.dg img{width:100%;height:100%;object-fit:contain;background:#fff;padding:20px}
+.dg .in{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:10px;border-left:1px solid var(--line)}
+.dg .in b{font:400 54px/1 "Bodoni Moda",serif}
+.dg dl{display:grid;grid-template-columns:1fr auto;margin:24px 0;border-top:1px solid var(--line)}
+.dg dt,.dg dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dg dt{color:var(--mute)}.dg dd{text-align:right}
+.dx{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink)}
+@media(max-width:700px){.dg{grid-template-columns:1fr}.dg .in{border:0;border-top:1px solid var(--line)}.dg img{max-height:42vh}}
+</style>
+<dialog id="dlg"><div style="position:relative"><button class="dx" id="dx" aria-label="Yopish">✕</button><div class="dg" id="db"></div></div></dialog>
+
+<script>
+{
+const T={
+uz:{menu:"Menyu",close:"Yopish",m1:"Bosh sahifa",m2:"Majmua",m3:"Muddatli to'lov",m4:"Qavat tanlash",m5:"Bosh reja",m6:"Kvartiralar",m7:"Aloqa",b1:"Kvartira tanlash",b2:"Modelda qavat tanlash",w2:"Holat",w3:"Pastga aylantiring",wfl:"qavat",
+hs:[["Yashil hovli atrofidagi uy","Osh markazida uch minorali biznes-klass majmua."],["Qavatma-qavat","Kotlovan, poydevor, monolit karkas. Qurilishni har oy suratga olamiz."],["Uch minora, 16 qavat","420 kvartira, tosh fasad va panoramali derazalar."],["Aholi uchun hovli","Daraxtlar, sokin yo'laklar va bolalar maydonchasi. Mashinalar — yer ostida."]],
+a0:"Majmua haqida",a1:"Uch minora va bitta bog'. Shahar markazida — lekin uning shovqinidan uzoqda.",a2:"Monolit karkas, tabiiy tosh fasad va mashinasiz hovli. Har bir minorada ikkitadan tezyurar lift, ikki qavatli yer osti parkingi.",f1:"qavat",f2:"shift balandligi",f3:"kvartira",f4:"topshirish, IV chorak",y1:"mashinasiz hovli va bog'",
+c0:"Fasad",c1:"Osmonni ushlab turgan tosh",c2:"Tabiiy ohaktosh va alyuminiy profillar. Bo'yoq emas — ellik yil rangini yo'qotmaydigan material.",
+e0:"Kirish guruhlari",e1:"Yorug'lik va rang",e2:"Qora marmar, oq tosh va issiq yorug'lik. Har bir kirish — alohida me'moriy obyekt.",e3:"Kirish zali balandligi",e4:"Konsyerj",e5:"Tijorat maydonlari",
+q0:"Qavat tanlash",q1:"Modelda qavatni tanlang",q2:"A minora",q3:"qavat · kvartiralar",
+r0:"Kvartiralar",r1:"Har bir metr o'ylangan",t1:"Bir xonali",t2:"Ikki xonali",t3:"Uch xonali",
+am0:"Infratuzilma",am1:"Har kuni kerak narsa — uyning o'zida",am2:"Lobbi",am3:"Ikki qavat balandlikdagi kirish zali va konsyerj.",am4:"Hovli",am5:"Mashinasiz bog', bolalar va kattalar uchun alohida zonalar.",am6:"Birinchi qavat",am7:"Kafe, dorixona va do'konlar. Parkingga — lift bilan.",
+g0:"Bosh reja",g1:"Hammasi bir hovli atrofida",
+k0:"Muddatli to'lov",k1:"Ustamasiz, 48 oygacha",k2:"Kvartira narxi",k3:"Boshlang'ich to'lov",k4:"Muddat",k5:"Oylik to'lov",k6:"Boshlang'ich to'lov",k7:"Qolgan summa",k8:"Ustama",k9:"Shu shartlarda ariza qoldirish",
+fin:"Yashil hudud — bu yerda <em>yashab qolishadi</em>",
+c9:"Aloqa",ct1:"Ko'rishga keling",ct2:"Raqamingizni qoldiring — menejer qo'ng'iroq qilib, sotuv ofisi va qurilish maydoniga tashrif vaqtini kelishadi.",ct3:"Sotuv ofisi",ct4:"Telefon",ct5:"Ish vaqti",ct6:"Ismingiz",ct7:"Telefon",ct8:"Necha xonali kvartira",ct9:"Ariza yuborish",ct10:"Rahmat. Bu demo forma — haqiqiy saytda ariza Telegram'ga va admin panelga tushadi.",demo:"Demo sayt · kompaniya, narxlar va kvartiralar namunaviy",
+rm:"xonali",free:"Sotuvda",res:"Bron qilingan",fl:"qavat",tw:"Minora",ar:"Maydon",pr:"Narx",ppm:"1 m² narxi",book:"Bron qilish",calc:"To'lovni hisoblash",m:"oy",hd:["Kvartira","Minora","Qavat","Maydon","Narx"],
+blk:[["A","16 qavat · 140 kvartira","Sotuvda"],["B","16 qavat · 140 kvartira","Sotuvda"],["C","14 qavat · 140 kvartira","Tez kunda"],["D","Tijorat va parking","2027"]]},
+ru:{menu:"Меню",close:"Закрыть",m1:"Главная",m2:"Комплекс",m3:"Рассрочка",m4:"Выбор этажа",m5:"Генплан",m6:"Квартиры",m7:"Контакты",b1:"Выбрать квартиру",b2:"Выбрать этаж на модели",w2:"Статус",w3:"Прокрутите вниз",wfl:"этаж",
+hs:[["Дом вокруг зелёного двора","Комплекс бизнес-класса из трёх башен в центре Оша."],["Этаж за этажом","Котлован, фундамент, монолитный каркас. Снимаем стройку каждый месяц."],["Три башни по 16 этажей","420 квартир, каменный фасад и панорамные окна."],["Двор для жителей","Деревья, тихие дорожки и детская площадка. Машины — под землёй."]],
+a0:"О комплексе",a1:"Три башни и один сад. В центре города — но вдали от его шума.",a2:"Монолитный каркас, фасад из натурального камня и двор без машин. В каждой башне два скоростных лифта, двухуровневый подземный паркинг.",f1:"этажей",f2:"высота потолков",f3:"квартир",f4:"сдача, IV квартал",y1:"двор без машин и сад",
+c0:"Фасад",c1:"Камень, который держит небо",c2:"Натуральный известняк и алюминиевые профили. Не краска — материал, который не теряет цвет пятьдесят лет.",
+e0:"Входные группы",e1:"Свет и цвет",e2:"Чёрный мрамор, белый камень и тёплый свет. Каждый вход — отдельный архитектурный объект.",e3:"Высота входной группы",e4:"Консьерж",e5:"Коммерческие площади",
+q0:"Выбор этажа",q1:"Выберите этаж на модели",q2:"Башня A",q3:"этаж · квартиры",
+r0:"Квартиры",r1:"Продуман каждый метр",t1:"Однокомнатные",t2:"Двухкомнатные",t3:"Трёхкомнатные",
+am0:"Инфраструктура",am1:"Всё, что нужно каждый день, — в самом доме",am2:"Лобби",am3:"Входная группа высотой в два этажа и консьерж.",am4:"Двор",am5:"Сад без машин, отдельные зоны для детей и взрослых.",am6:"Первый этаж",am7:"Кафе, аптека и магазины. В паркинг — на лифте.",
+g0:"Генплан",g1:"Всё вокруг одного двора",
+k0:"Рассрочка",k1:"Без наценки, до 48 месяцев",k2:"Стоимость квартиры",k3:"Первый взнос",k4:"Срок",k5:"Ежемесячный платёж",k6:"Первый взнос",k7:"Остаток",k8:"Наценка",k9:"Оставить заявку на этих условиях",
+fin:"Зелёный район, в котором <em>остаются жить</em>",
+c9:"Контакты",ct1:"Приезжайте посмотреть",ct2:"Оставьте номер — менеджер перезвонит и согласует время визита в офис продаж и на стройплощадку.",ct3:"Офис продаж",ct4:"Телефон",ct5:"Часы работы",ct6:"Ваше имя",ct7:"Телефон",ct8:"Сколько комнат",ct9:"Отправить заявку",ct10:"Спасибо. Это демо-форма — на реальном сайте заявка придёт в Telegram и в админ-панель.",demo:"Демо-сайт · компания, цены и квартиры условные",
+rm:"-комн.",free:"В продаже",res:"Забронирована",fl:"этаж",tw:"Башня",ar:"Площадь",pr:"Цена",ppm:"Цена за м²",book:"Забронировать",calc:"Рассчитать рассрочку",m:"мес.",hd:["Квартира","Башня","Этаж","Площадь","Цена"],
+blk:[["A","16 этажей · 140 квартир","В продаже"],["B","16 этажей · 140 квартир","В продаже"],["C","14 этажей · 140 квартир","Скоро"],["D","Коммерция и паркинг","2027"]]}
+};
+let L='uz';
+const $=i=>document.getElementById(i);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US').replace(/,/g,' ');
+const ar=n=>n.toFixed(1).replace('.',',')+' m²';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const seg=(p,a,b)=>cl((p-a)/(b-a));
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+
+/* data */
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const base=[[1,38.4],[1,40.2],[1,42.7],[2,60.5],[2,62.8],[2,71.0],[3,82.9],[3,88.6]];
+const flats=[];let id=1;
+for(const b of['A','B','C'])for(const [r,a] of base){const f=2+Math.floor(rnd()*14);flats.push({id:id++,b,r,a,f,price:Math.round(a*(720+f*9+(r===1?40:0))/100)*100,res:rnd()<.25})}
+
+/* modal */
+const openFlat=f=>{const t=T[L];$('db').innerHTML=`<img src="img/ap${f.r}.jpg" alt=""><div class="in"><span class="n" style="margin:0">${f.r} ${t.rm} · ${f.res?t.res:t.free}</span><b>${ar(f.a)}</b><dl><dt>${t.tw}</dt><dd>${f.b}</dd><dt>${t.fl}</dt><dd>${f.f}</dd><dt>${t.ppm}</dt><dd>${usd(f.price/f.a)}</dd><dt>${t.pr}</dt><dd>${usd(f.price)}</dd></dl><a class="lnk" href="#calc" id="dc"><span>${t.calc}</span><i>→</i></a><a class="lnk" href="#contact" id="dbk"><span>${t.book}</span><i>→</i></a></div>`;$('dlg').showModal();
+  $('dc').onclick=()=>{$('cp').value=Math.min(90000,f.price);calc();$('dlg').close()};$('dbk').onclick=()=>{$('fr').value=f.r;$('dlg').close()}};
+$('dx').onclick=()=>$('dlg').close();$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
+/* floor picker */
+let cf=10,fl=[];
+const floorUI=()=>{const t=T[L];$('fnum').textContent=cf;$('band').style.top=(67-(cf/16)*57)+'%';
+  $('fsel').innerHTML=Array.from({length:15},(_,i)=>16-i).map(n=>`<button class="${n===cf?'on':''}" data-f="${n}">${n}</button>`).join('');
+  sd=cf*31+3;fl=[1,2,3].map(r=>{const opts=base.filter(x=>x[0]===r),a=opts[Math.floor(rnd()*opts.length)][1];return{id:'f'+cf+r,b:'A',r,a,f:cf,price:Math.round(a*(720+cf*9)/100)*100,res:rnd()<.3}});
+  $('flist').innerHTML=fl.map((x,i)=>`<button data-i="${i}"><span>${x.r} ${t.rm} · ${ar(x.a)}</span><em>${x.res?t.res:t.free}</em><small>${usd(x.price)}</small></button>`).join('')};
+$('fsel').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cf=+b.dataset.f;floorUI()}});
+$('flist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openFlat(fl[b.dataset.i])});
+
+/* residences */
+let tr=1;
+const listUI=()=>{const t=T[L];document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.r===tr));
+  $('list').innerHTML=`<div class="hd">${t.hd.map(h=>`<span>${h}</span>`).join('')}<span></span><span></span></div>`+flats.filter(f=>f.r===tr).sort((a,b)=>a.price-b.price).map(f=>`<button data-id="${f.id}"><b>${ar(f.a)}</b><span>${t.tw} ${f.b}</span><span>${f.f} ${t.fl}</span><span class="${f.res?'r':''}">${f.res?t.res:t.free}</span><span>${usd(f.price)}</span><i>→</i></button>`).join('')};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tr=+b.dataset.r;listUI()}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openFlat(flats.find(f=>f.id==b.dataset.id))});
+
+/* master plan */
+const pinXY=[[51,21],[29,42],[75,45],[51,74]];let cb=0;
+const planUI=()=>{const t=T[L];$('pins').innerHTML=t.blk.map((b,i)=>`<button class="pin ${i===cb?'on':''}" style="left:${pinXY[i][0]}%;top:${pinXY[i][1]}%" data-b="${i}" aria-label="${b[0]}">${b[0]}</button>`).join('');
+  $('blist').innerHTML=t.blk.map((b,i)=>`<button class="${i===cb?'on':''}" data-b="${i}"><b>${b[0]}</b><span>${b[1]}</span><span>${b[2]}</span></button>`).join('')};
+const pick=e=>{const b=e.target.closest('[data-b]');if(b){cb=+b.dataset.b;planUI()}};
+$('pins').addEventListener('click',pick);$('blist').addEventListener('click',pick);
+
+/* calc */
+const calc=()=>{const p=+$('cp').value,d=+$('cd').value,m=+$('cm').value,dv=p*d/100;$('op').textContent=usd(p);$('od').textContent=d+'% · '+usd(dv);$('om').textContent=m+' '+T[L].m;$('oy').textContent=usd((p-dv)/m);$('rd').textContent=usd(dv);$('rr').textContent=usd(p-dv)};
+['cp','cd','cm'].forEach(i=>$(i).addEventListener('input',calc));
+
+/* menu */
+const menu=o=>{$('menu').classList.toggle('open',o);$('menu').setAttribute('aria-hidden',!o)};
+$('mopen').onclick=()=>menu(true);$('mclose').onclick=()=>menu(false);
+$('menu').addEventListener('click',e=>{if(e.target.tagName==='A')menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+
+/* form */
+$('lf').addEventListener('submit',e=>{e.preventDefault();if(!$('fn').value.trim()){$('fn').focus();$('fn').style.borderColor='#a0503c';return}if($('fph').value.replace(/\D/g,'').length<9){$('fph').focus();$('fph').style.borderColor='#a0503c';return}$('ok').style.display='block';$('lf').reset();['fn','fph'].forEach(i=>$(i).style.borderColor='')});
+
+/* ===== photoreal construction hero: towers rise inside the render ===== */
+const heroSec=$('top');
+let HP=0,HT=0,dirty3=true;
+const heroTarget=()=>{const r=heroSec.getBoundingClientRect();HT=cl(-r.top/(heroSec.offsetHeight-innerHeight))};
+addEventListener('scroll',heroTarget,{passive:true});
+const TW=[
+ {poly:[[326,228],[400,203],[612,210],[615,556],[500,592],[480,590],[343,547]],top:203,bot:592,band:97,o:0},
+ {poly:[[643,213],[710,198],[922,203],[922,628],[790,662],[653,622]],top:198,bot:662,band:120,o:.05},
+ {poly:[[953,298],[1030,270],[1284,278],[1279,300],[1269,737],[1140,780],[960,724]],top:270,bot:780,band:125,o:.1}];
+const IW=1536,IH=864;
+const cv=$('g3'),cx=cv.getContext('2d');
+const imgs={};let loaded=0;
+[['h2base','jpg'],['h2full','jpg'],['h2tow','webp']].forEach(([n,e])=>{const i=new Image();i.onload=()=>{loaded++;dirty3=true};i.src='img/'+n+'.'+e;imgs[n]=i});
+let K=1,OX=0,OY=0;
+const fit=()=>{const r=Math.min(devicePixelRatio||1,2),CW=cv.clientWidth,CH=cv.clientHeight;if(!CW||!CH)return;cv.width=CW*r;cv.height=CH*r;cx.setTransform(r,0,0,r,0,0);
+  K=Math.max(CW/IW,CH/IH);const fx=CW/CH<1?790:IW/2;OX=Math.min(0,Math.max(CW-IW*K,CW/2-fx*K));OY=(CH-IH*K)/2;dirty3=true};
+new ResizeObserver(fit).observe(cv);
+const path=pts=>{cx.beginPath();pts.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));cx.closePath()};
+const drawHero=p=>{
+  if(loaded<3)return;
+  const F=imgs.h2full,TL=imgs.h2tow;
+  cx.save();cx.translate(OX,OY);cx.scale(K,K);
+  cx.drawImage(imgs.h2base,0,0);
+  if(seg(p,.2,.68)<1){for(let y=270;y<726;y+=96)cx.drawImage(F,978,160,24,96,978,y,24,Math.min(96,726-y))}
+  TW.forEach(t=>{
+    const g=ease(seg(p,.1+t.o,.58+t.o));if(g<=0)return;
+    const cut=t.bot-g*(t.bot-t.top),band=Math.min(t.band,g*(t.bot-t.top));
+    cx.save();path(t.poly);cx.clip();cx.beginPath();cx.rect(0,cut+band,IW,IH);cx.clip();cx.drawImage(TL,0,0);cx.restore();
+    cx.save();path(t.poly);cx.clip();cx.beginPath();cx.rect(0,cut,IW,band);cx.clip();cx.drawImage(TL,0,cut-t.top);cx.restore();
+  });
+  cx.restore();
+};
+let hph;
+const heroUI=p=>{
+  const t=T[L],ph=p<.1?0:p<.5?1:p<.8?2:3,bounds=[0,.1,.5,.8,1];
+  if(ph!==hph){const ht=$('htxt'),first=hph===undefined;hph=ph;ht.classList.add('out');clearTimeout(heroUI.tm);heroUI.tm=setTimeout(()=>{$('hk').textContent='0'+(ph+1)+' / 04';$('hh').textContent=t.hs[ph][0];$('hp').textContent=t.hs[ph][1];ht.classList.remove('out')},first?0:320)}
+  document.querySelectorAll('#dots i').forEach((i,k)=>i.style.width=(k<ph?100:k>ph?0:seg(p,bounds[k],bounds[k+1])*100)+'%');
+  $('hrow').style.opacity=ph===0?1:0;$('hrow').style.pointerEvents=ph===0?'auto':'none';
+  $('hint').style.opacity=p>.02?0:1;
+  const push=ease(seg(p,0,.75)),dive=ease(seg(p,.75,.95));
+  $('cam').style.transform=`perspective(1400px) rotateX(${(1-push)*6}deg) translateY(${-dive*6}%) scale(${1.07+push*.08+dive*.55})`;
+  $('cam').style.filter=dive>0?`blur(${dive*2}px)`:'';
+  const yf=seg(p,.86,.96);$('yph').style.opacity=yf;$('yph').style.transform=`scale(${1.18-yf*.18})`;
+  $('hst').style.opacity=p>.08&&p<.82?1:0;
+  const q=Math.min(8,Math.floor(seg(p,0,.75)*8.99)),yr=2025+Math.floor((q+3)/4);$('hq').textContent=yr+' '+['I','II','III','IV'][(q+3)%4];
+  $('hfl').textContent=Math.min(16,Math.floor(ease(seg(p,.1,.58))*16))+' '+t.wfl;
+};
+const heroLoop=()=>{const red=matchMedia('(prefers-reduced-motion: reduce)').matches,np=red?HT:HP+(HT-HP)*.1;if(Math.abs(np-HP)>.00015||dirty3){HP=Math.abs(HT-np)<.0002?HT:np;drawHero(HP);heroUI(HP);dirty3=false}requestAnimationFrame(heroLoop)};
+heroTarget();requestAnimationFrame(heroLoop);
+
+/* parallax + reveal */
+const pxs=[...document.querySelectorAll('.px')];
+addEventListener('scroll',()=>{for(const f of pxs){const r=f.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)f.style.transform=`translateY(${-(r.top/innerHeight)*6-6}%)`}},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('section h2,.about .st,.facts div,.tabs button,.list,.duo dl,.res,.fin h2').forEach(e=>{e.classList.add('rv');io.observe(e)});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+/* language */
+const setLang=l=>{L=l;document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>{const v=T[l][e.dataset.t];if(typeof v==='string'){if(v.includes('<em>'))e.innerHTML=v;else e.textContent=v}});
+  $('l-uz').classList.toggle('on',l==='uz');$('l-ru').classList.toggle('on',l==='ru');hph=undefined;dirty3=true;floorUI();listUI();planUI();calc();try{localStorage.setItem('lang',l)}catch(e){}};
+$('l-uz').onclick=()=>setLang('uz');$('l-ru').onclick=()=>setLang('ru');
+let sv='uz';try{sv=localStorage.getItem('lang')||'uz'}catch(e){}
+setLang(sv==='ru'?'ru':'uz');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
